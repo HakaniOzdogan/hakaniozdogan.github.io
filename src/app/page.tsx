@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CommandMenu } from "@/components/command-menu";
 import { RESUME_DATA } from "@/data/resume-data";
 import { generateResumeStructuredData } from "@/lib/structured-data";
+import { AdditionalInfo } from "./components/additional-info";
 import { Education } from "./components/education";
 import { Header } from "./components/header";
 import { Projects } from "./components/projects";
@@ -16,10 +17,10 @@ export const metadata: Metadata = {
     title: `${RESUME_DATA.name} - Resume`,
     description: RESUME_DATA.about,
     type: "profile",
-    locale: "en_US",
+    locale: "tr_TR",
     images: [
       {
-        url: "https://cv.jarocki.me/opengraph-image",
+        url: `${RESUME_DATA.personalWebsiteUrl}/opengraph-image`,
         width: 1200,
         height: 630,
         alt: `${RESUME_DATA.name}'s profile picture`,
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${RESUME_DATA.name} - Resume`,
     description: RESUME_DATA.about,
-    images: ["https://cv.jarocki.me/opengraph-image"],
+    images: [`${RESUME_DATA.personalWebsiteUrl}/opengraph-image`],
   },
 };
 
@@ -111,6 +112,16 @@ export default function ResumePage() {
               style={{ animationDelay: "375ms" }}
             >
               <Projects projects={RESUME_DATA.projects} />
+            </div>
+            <div
+              className="animate-fade-in"
+              style={{ animationDelay: "450ms" }}
+            >
+              <AdditionalInfo
+                languages={RESUME_DATA.languages}
+                interests={RESUME_DATA.interests}
+                activities={RESUME_DATA.activities}
+              />
             </div>
           </div>
         </section>

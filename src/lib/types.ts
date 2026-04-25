@@ -4,7 +4,14 @@ export type ResumeIcon =
   | React.ComponentType<React.SVGProps<SVGSVGElement>>
   | StaticImageData;
 
-export type IconType = "github" | "linkedin" | "x" | "globe" | "mail" | "phone";
+export type IconType =
+  | "github"
+  | "linkedin"
+  | "x"
+  | "globe"
+  | "mail"
+  | "phone"
+  | "fileText";
 
 export interface ResumeData {
   name: string;
@@ -15,6 +22,7 @@ export interface ResumeData {
   summary: string;
   avatarUrl: string;
   personalWebsiteUrl: string;
+  resumePdfUrl?: string;
   contact: {
     email: string;
     tel: string;
@@ -29,6 +37,12 @@ export interface ResumeData {
     degree: string;
     start: string;
     end: string;
+  }>;
+  languages?: string[];
+  interests?: string[];
+  activities?: Array<{
+    organization: string;
+    role: string;
   }>;
   work: Array<{
     company: string;

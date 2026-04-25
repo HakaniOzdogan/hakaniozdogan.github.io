@@ -141,10 +141,12 @@ interface WorkExperienceProps {
  * Renders a list of work experiences in chronological order
  */
 export function WorkExperience({ work }: WorkExperienceProps) {
+  if (work.length === 0) return null;
+
   return (
     <Section>
       <h2 className="text-xl font-bold" id="work-experience">
-        Work Experience
+        Deneyim
       </h2>
       <div
         className="space-y-4 print:space-y-0"
