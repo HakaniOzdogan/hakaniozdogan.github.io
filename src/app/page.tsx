@@ -44,12 +44,20 @@ function getCommandMenuLinks() {
   if (RESUME_DATA.personalWebsiteUrl) {
     links.push({
       url: RESUME_DATA.personalWebsiteUrl,
-      title: "Personal Website",
+      title: "Kişisel Site",
     });
   }
 
   return [
     ...links,
+    ...(RESUME_DATA.resumePdfUrl
+      ? [
+          {
+            url: RESUME_DATA.resumePdfUrl,
+            title: "PDF CV",
+          },
+        ]
+      : []),
     ...RESUME_DATA.contact.social.map((socialMediaLink) => ({
       url: socialMediaLink.url,
       title: socialMediaLink.name,

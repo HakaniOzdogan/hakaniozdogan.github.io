@@ -11,6 +11,7 @@ export const RESUME_DATA: ResumeData = {
     "Bilgisayar Mühendisliği öğrencisiyim. C# ve .NET ekosisteminde uygulamalı projeler geliştiriyor; backend/full-stack sistemler, API tasarımı ve AI destekli iş akışları üzerine çalışıyorum. Gerçek kullanım senaryolarına yakın yazılımlar geliştirerek karar süreçlerini netleştiren ve iş yükünü azaltan pratik sistemler üretmeye odaklanıyorum.",
   avatarUrl: "https://github.com/HakaniOzdogan.png",
   personalWebsiteUrl: "https://hakaniozdogan.github.io",
+  resumePdfUrl: "/Hakan_Islam_Ozdogan_CV.pdf",
   contact: {
     email: "hakanislamozdogan01@gmail.com",
     tel: "+905384120194",

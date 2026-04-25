@@ -1,4 +1,4 @@
-import { GlobeIcon, MailIcon, PhoneIcon } from "lucide-react";
+import { FileTextIcon, GlobeIcon, MailIcon, PhoneIcon } from "lucide-react";
 import type React from "react";
 import { Avatar } from "@/components/avatar";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
@@ -18,6 +18,7 @@ const ICON_MAP: Record<
   globe: GlobeIcon,
   mail: MailIcon,
   phone: PhoneIcon,
+  fileText: FileTextIcon,
 } as const;
 
 interface LocationLinkProps {
@@ -68,9 +69,14 @@ function SocialButton({ href, iconType, label }: SocialButtonProps) {
 interface ContactButtonsProps {
   contact: typeof RESUME_DATA.contact;
   personalWebsiteUrl?: string;
+  resumePdfUrl?: string;
 }
 
-function ContactButtons({ contact, personalWebsiteUrl }: ContactButtonsProps) {
+function ContactButtons({
+  contact,
+  personalWebsiteUrl,
+  resumePdfUrl,
+}: ContactButtonsProps) {
   return (
     <ul
       className="flex list-none gap-x-1 pt-1 font-mono text-sm text-foreground/80 print:hidden"
@@ -112,6 +118,15 @@ function ContactButtons({ contact, personalWebsiteUrl }: ContactButtonsProps) {
           />
         </li>
       ))}
+      {resumePdfUrl && (
+        <li>
+          <SocialButton
+            href={resumePdfUrl}
+            iconType="fileText"
+            label="PDF CV"
+          />
+        </li>
+      )}
     </ul>
   );
 }
@@ -119,9 +134,14 @@ function ContactButtons({ contact, personalWebsiteUrl }: ContactButtonsProps) {
 interface PrintContactProps {
   contact: typeof RESUME_DATA.contact;
   personalWebsiteUrl?: string;
+  resumePdfUrl?: string;
 }
 
-function PrintContact({ contact, personalWebsiteUrl }: PrintContactProps) {
+function PrintContact({
+  contact,
+  personalWebsiteUrl,
+  resumePdfUrl,
+}: PrintContactProps) {
   return (
     <div className="hidden gap-x-2 font-mono text-sm text-foreground/80 print:flex print:text-[12px]">
       {personalWebsiteUrl && (
@@ -147,11 +167,19 @@ function PrintContact({ contact, personalWebsiteUrl }: PrintContactProps) {
         </>
       )}
       {contact.tel && (
-        <a
-          className="underline hover:text-foreground/70"
-          href={`tel:${contact.tel}`}
-        >
-          {contact.tel}
+        <>
+          <a
+            className="underline hover:text-foreground/70"
+            href={`tel:${contact.tel}`}
+          >
+            {contact.tel}
+          </a>
+          {resumePdfUrl && <span aria-hidden="true">/</span>}
+        </>
+      )}
+      {resumePdfUrl && (
+        <a className="underline hover:text-foreground/70" href={resumePdfUrl}>
+          PDF CV
         </a>
       )}
     </div>
@@ -180,11 +208,13 @@ export function Header() {
         <ContactButtons
           contact={RESUME_DATA.contact}
           personalWebsiteUrl={RESUME_DATA.personalWebsiteUrl}
+          resumePdfUrl={RESUME_DATA.resumePdfUrl}
         />
 
         <PrintContact
           contact={RESUME_DATA.contact}
           personalWebsiteUrl={RESUME_DATA.personalWebsiteUrl}
+          resumePdfUrl={RESUME_DATA.resumePdfUrl}
         />
       </div>
 
