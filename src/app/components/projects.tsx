@@ -1,3 +1,5 @@
+import { ExternalLinkIcon, LockIcon } from "lucide-react";
+import { GitHubIcon } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -7,9 +9,16 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
-import type { RESUME_DATA } from "@/data/resume-data";
+import type { UiStrings } from "@/data/ui-strings";
+import { withEmphasis } from "@/lib/emphasis";
+import type { ResumeData } from "@/lib/types";
 
+type Project = ResumeData["projects"][number];
 type ProjectTags = readonly string[];
+
+function displayUrl(url: string) {
+  return url.replace(/^https?:\/\//, "").replace(/^www\./, "");
+}
 
 interface ProjectLinkProps {
   title: string;
@@ -41,12 +50,62 @@ function ProjectLink({ title, link }: ProjectLinkProps) {
         />
       </a>
       <div
-        className="hidden font-mono text-xs underline print:visible"
+        className="hidden break-all font-mono text-xs underline print:block print:text-[9px]"
         aria-hidden="true"
       >
-        {link.replace("https://", "").replace("www.", "").replace("/", "")}
+        {displayUrl(link)}
       </div>
     </>
+  );
+}
+
+interface ProjectMetaProps {
+  project: Project;
+  labels: Pick<UiStrings, "sourceCode" | "liveDemo" | "privateSource">;
+}
+
+/**
+ * Renders source / demo links and the private-source marker
+ */
+function ProjectMeta({ project, labels }: ProjectMetaProps) {
+  const { link, demo, privateSource } = project;
+  if (!link && !demo && !privateSource) return null;
+
+  return (
+    <ul className="flex list-none flex-wrap items-center gap-x-3 gap-y-1 p-0 font-mono text-[11px] text-foreground/70 print:hidden">
+      {link && (
+        <li>
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 hover:text-foreground hover:underline"
+          >
+            <GitHubIcon className="size-3" aria-hidden="true" />
+            {labels.sourceCode}
+          </a>
+        </li>
+      )}
+      {demo && (
+        <li>
+          <a
+            href={demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 hover:text-foreground hover:underline"
+          >
+            <ExternalLinkIcon className="size-3" aria-hidden="true" />
+            {labels.liveDemo}
+          </a>
+        </li>
+      )}
+      {privateSource && (
+        <li className="inline-flex items-center gap-1">
+          <LockIcon className="size-3" aria-hidden="true" />
+          {labels.privateSource}
+        </li>
+      )}
+    </ul>
   );
 }
 
@@ -80,67 +139,65 @@ function ProjectTags({ tags }: ProjectTagsProps) {
 }
 
 interface ProjectCardProps {
-  title: string;
-  description: string;
-  tags: ProjectTags;
-  link?: string;
+  project: Project;
+  labels: ProjectMetaProps["labels"];
 }
 
 /**
  * Card component displaying project information
  */
-function ProjectCard({ title, description, tags, link }: ProjectCardProps) {
+function ProjectCard({ project, labels }: ProjectCardProps) {
+  const { title, description, techStack, link, demo } = project;
+
   return (
     <Card className="flex h-full flex-col overflow-hidden border p-3">
       <CardHeader>
         <div className="space-y-1">
           <CardTitle className="text-base">
-            <ProjectLink title={title} link={link} />
+            <ProjectLink title={title} link={link?.href ?? demo} />
           </CardTitle>
           <CardDescription
             className="text-pretty font-mono text-xs print:text-[10px]"
             aria-label="Project description"
           >
-            {description}
+            {withEmphasis(description)}
           </CardDescription>
         </div>
       </CardHeader>
-      <CardContent className="mt-auto flex">
-        <ProjectTags tags={tags} />
+      <CardContent className="mt-auto flex flex-col gap-2 pt-2">
+        <ProjectMeta project={project} labels={labels} />
+        <ProjectTags tags={techStack} />
       </CardContent>
     </Card>
   );
 }
 
 interface ProjectsProps {
-  projects: (typeof RESUME_DATA)["projects"];
+  title: string;
+  labels: ProjectMetaProps["labels"];
+  projects: ResumeData["projects"];
 }
 
 /**
  * Section component displaying all side projects
  */
-export function Projects({ projects }: ProjectsProps) {
+export function Projects({ title, labels, projects }: ProjectsProps) {
   return (
     <Section className="scroll-mb-16 print:space-y-4">
       <h2 className="text-xl font-bold" id="side-projects">
-        Projeler
+        {title}
       </h2>
       <div
-        className="-mx-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 print:grid-cols-3 print:gap-2"
+        className="-mx-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 print:grid-cols-2 print:gap-2"
         role="feed"
         aria-labelledby="side-projects"
       >
         {projects.map((project) => (
           <article
             key={project.title}
-            className="h-full transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm print:hover:translate-y-0 print:hover:shadow-none"
+            className="h-full break-inside-avoid transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm print:hover:translate-y-0 print:hover:shadow-none"
           >
-            <ProjectCard
-              title={project.title}
-              description={project.description}
-              tags={project.techStack}
-              link={project.link?.href}
-            />
+            <ProjectCard project={project} labels={labels} />
           </article>
         ))}
       </div>

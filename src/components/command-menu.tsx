@@ -11,13 +11,15 @@ import {
   CommandList,
   CommandSeparator,
 } from "@/components/ui/command";
+import type { UiStrings } from "@/data/ui-strings";
 import { Button } from "./ui/button";
 
 interface Props {
   links: { url: string; title: string }[];
+  labels: UiStrings["command"];
 }
 
-export const CommandMenu = ({ links }: Props) => {
+export const CommandMenu = ({ links, labels }: Props) => {
   const [open, setOpen] = React.useState(false);
   const [isMac, setIsMac] = React.useState(false);
 
@@ -38,11 +40,11 @@ export const CommandMenu = ({ links }: Props) => {
   return (
     <>
       <p className="fixed bottom-0 left-0 right-0 hidden bg-gradient-to-t from-[hsl(var(--background))] to-transparent p-1 pt-6 text-center text-sm text-muted-foreground xl:block print:hidden">
-        Açmak için{" "}
+        {labels.hintBefore}{" "}
         <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground opacity-100">
           <span className="text-xs">{isMac ? "Cmd" : "Ctrl"}</span>+J
         </kbd>{" "}
-        kullan
+        {labels.hintAfter}
       </p>
       <Button
         onClick={() => setOpen((open) => !open)}
@@ -53,20 +55,20 @@ export const CommandMenu = ({ links }: Props) => {
         <CommandIcon className="my-6 size-6" />
       </Button>
       <CommandDialog open={open} onOpenChange={setOpen}>
-        <CommandInput placeholder="Komut veya bağlantı ara..." />
+        <CommandInput placeholder={labels.placeholder} />
         <CommandList>
-          <CommandEmpty>Sonuç bulunamadı.</CommandEmpty>
-          <CommandGroup heading="İşlemler">
+          <CommandEmpty>{labels.empty}</CommandEmpty>
+          <CommandGroup heading={labels.actions}>
             <CommandItem
               onSelect={() => {
                 setOpen(false);
                 window.print();
               }}
             >
-              <span>Yazdır</span>
+              <span>{labels.print}</span>
             </CommandItem>
           </CommandGroup>
-          <CommandGroup heading="Bağlantılar">
+          <CommandGroup heading={labels.links}>
             {links.map(({ url, title }) => (
               <CommandItem
                 key={url}

@@ -13,13 +13,18 @@ export type IconType =
   | "phone"
   | "fileText";
 
+export type Locale = "tr" | "en";
+
 export interface ResumeData {
   name: string;
   initials: string;
   location: string;
   locationLink: string;
   about: string;
+  jobTitle: string;
   summary: string;
+  /** Short keyword line shown under the summary for quick scanning */
+  coreSkills?: string[];
   avatarUrl: string;
   personalWebsiteUrl: string;
   resumePdfUrl?: string;
@@ -46,7 +51,7 @@ export interface ResumeData {
   }>;
   work: Array<{
     company: string;
-    link: string;
+    link?: string;
     badges: string[];
     title: string;
     start: string;
@@ -54,14 +59,22 @@ export interface ResumeData {
     description: string;
     highlights?: readonly string[];
   }>;
-  skills: string[];
+  skills: Array<{
+    category: string;
+    items: string[];
+  }>;
   projects: Array<{
     title: string;
     techStack: string[];
     description: string;
+    /** Public source repository */
     link?: {
       label: string;
       href: string;
     };
+    /** Live demo URL */
+    demo?: string;
+    /** Source code lives in a private repository */
+    privateSource?: boolean;
   }>;
 }

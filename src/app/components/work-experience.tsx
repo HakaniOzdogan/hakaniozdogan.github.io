@@ -1,10 +1,11 @@
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
-import type { RESUME_DATA } from "@/data/resume-data";
+import { withEmphasis } from "@/lib/emphasis";
+import type { ResumeData } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-type WorkExperience = (typeof RESUME_DATA)["work"][number];
+type WorkExperience = ResumeData["work"][number];
 type WorkBadges = readonly string[];
 
 interface BadgeListProps {
@@ -41,18 +42,19 @@ function BadgeList({ className, badges }: BadgeListProps) {
 interface WorkPeriodProps {
   start: WorkExperience["start"];
   end?: WorkExperience["end"];
+  presentLabel: string;
 }
 
 /**
  * Displays the work period in a consistent format
  */
-function WorkPeriod({ start, end }: WorkPeriodProps) {
+function WorkPeriod({ start, end, presentLabel }: WorkPeriodProps) {
   return (
     <div
-      className="text-sm tabular-nums text-gray-500"
-      title={`Employment period: ${start} to ${end ?? "Present"}`}
+      className="shrink-0 text-sm tabular-nums text-gray-500"
+      title={`Employment period: ${start} to ${end ?? presentLabel}`}
     >
-      {start} - {end ?? "Present"}
+      {start} - {end ?? presentLabel}
     </div>
   );
 }
@@ -66,6 +68,10 @@ interface CompanyLinkProps {
  * Renders company name with optional link
  */
 function CompanyLink({ company, link }: CompanyLinkProps) {
+  if (!link) {
+    return <span>{company}</span>;
+  }
+
   return (
     <a
       className="hover:underline"
@@ -81,13 +87,14 @@ function CompanyLink({ company, link }: CompanyLinkProps) {
 
 interface WorkExperienceItemProps {
   work: WorkExperience;
+  presentLabel: string;
 }
 
 /**
  * Individual work experience card component
  * Handles responsive layout for badges (mobile/desktop)
  */
-function WorkExperienceItem({ work }: WorkExperienceItemProps) {
+function WorkExperienceItem({ work, presentLabel }: WorkExperienceItemProps) {
   const { company, link, badges, title, start, end, description, highlights } =
     work;
 
@@ -102,7 +109,7 @@ function WorkExperienceItem({ work }: WorkExperienceItemProps) {
               badges={badges}
             />
           </h3>
-          <WorkPeriod start={start} end={end} />
+          <WorkPeriod start={start} end={end} presentLabel={presentLabel} />
         </div>
 
         <h4 className="font-mono text-sm font-semibold leading-none print:text-[12px]">
@@ -112,11 +119,11 @@ function WorkExperienceItem({ work }: WorkExperienceItemProps) {
 
       <CardContent>
         <div className="mt-2 text-xs text-foreground/80 print:mt-1 print:text-[10px] text-pretty">
-          {description}
+          {withEmphasis(description)}
           {highlights && highlights.length > 0 && (
             <ul className="list-inside list-disc">
               {highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
+                <li key={highlight}>{withEmphasis(highlight)}</li>
               ))}
             </ul>
           )}
@@ -133,20 +140,26 @@ function WorkExperienceItem({ work }: WorkExperienceItemProps) {
 }
 
 interface WorkExperienceProps {
-  work: (typeof RESUME_DATA)["work"];
+  title: string;
+  presentLabel: string;
+  work: ResumeData["work"];
 }
 
 /**
  * Main work experience section component
  * Renders a list of work experiences in chronological order
  */
-export function WorkExperience({ work }: WorkExperienceProps) {
+export function WorkExperience({
+  title,
+  presentLabel,
+  work,
+}: WorkExperienceProps) {
   if (work.length === 0) return null;
 
   return (
     <Section>
       <h2 className="text-xl font-bold" id="work-experience">
-        Deneyim
+        {title}
       </h2>
       <div
         className="space-y-4 print:space-y-0"
@@ -154,8 +167,11 @@ export function WorkExperience({ work }: WorkExperienceProps) {
         aria-labelledby="work-experience"
       >
         {work.map((item) => (
-          <article key={`${item.company}-${item.start}`}>
-            <WorkExperienceItem work={item} />
+          <article
+            key={`${item.company}-${item.start}`}
+            className="break-inside-avoid"
+          >
+            <WorkExperienceItem work={item} presentLabel={presentLabel} />
           </article>
         ))}
       </div>

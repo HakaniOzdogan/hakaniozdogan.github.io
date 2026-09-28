@@ -1,78 +1,69 @@
-import { RESUME_DATA } from "@/data/resume-data";
+import type { ResumeData } from "@/lib/types";
 
-export function generatePersonStructuredData() {
+export function generatePersonStructuredData(data: ResumeData) {
   return {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: RESUME_DATA.name,
-    alternateName: RESUME_DATA.initials,
-    description: RESUME_DATA.about,
-    url: RESUME_DATA.personalWebsiteUrl,
-    image: RESUME_DATA.avatarUrl,
-    sameAs: RESUME_DATA.contact.social.map((social) => social.url),
+    name: data.name,
+    alternateName: data.initials,
+    description: data.about,
+    url: data.personalWebsiteUrl,
+    image: data.avatarUrl,
+    sameAs: data.contact.social.map((social) => social.url),
     address: {
       "@type": "Place",
-      name: RESUME_DATA.location,
+      name: data.location,
     },
     contactPoint: {
       "@type": "ContactPoint",
-      email: RESUME_DATA.contact.email,
-      telephone: RESUME_DATA.contact.tel,
+      email: data.contact.email,
+      telephone: data.contact.tel,
       contactType: "personal",
     },
-    jobTitle: "Bilgisayar Mühendisliği Öğrencisi",
-    worksFor:
-      RESUME_DATA.work.length > 0
-        ? {
-            "@type": "Organization",
-            name: RESUME_DATA.work[0].company,
-            url: RESUME_DATA.work[0].link,
-          }
-        : undefined,
-    alumniOf: RESUME_DATA.education.map((edu) => ({
+    jobTitle: data.jobTitle,
+    alumniOf: data.education.map((edu) => ({
       "@type": "EducationalOrganization",
       name: edu.school,
     })),
-    hasOccupation: RESUME_DATA.work.map((job) => ({
+    hasOccupation: data.work.map((job) => ({
       "@type": "Occupation",
       name: job.title,
       occupationLocation: {
         "@type": "Place",
-        name: RESUME_DATA.location,
+        name: data.location,
       },
       occupationalCategory: "Software Engineering",
-      estimatedSalary: {
-        "@type": "MonetaryAmountDistribution",
-        name: "Professional software engineer",
-      },
     })),
-    knowsAbout: RESUME_DATA.skills,
+    knowsAbout: data.skills.flatMap((group) => group.items),
   };
 }
 
-export function generateWebPageStructuredData() {
+export function generateWebPageStructuredData(
+  data: ResumeData,
+  inLanguage: string
+) {
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: `${RESUME_DATA.name} - Resume`,
-    description: RESUME_DATA.about,
-    url: RESUME_DATA.personalWebsiteUrl,
-    inLanguage: "tr-TR",
+    name: `${data.name} - Resume`,
+    description: data.about,
+    url: data.personalWebsiteUrl,
+    inLanguage,
     isPartOf: {
       "@type": "WebSite",
-      name: `${RESUME_DATA.name}'s Professional Resume`,
-      url: RESUME_DATA.personalWebsiteUrl,
+      name: `${data.name}'s Professional Resume`,
+      url: data.personalWebsiteUrl,
     },
     about: {
       "@type": "Person",
-      name: RESUME_DATA.name,
+      name: data.name,
     },
-    mainEntity: generatePersonStructuredData(),
+    mainEntity: generatePersonStructuredData(data),
   };
 }
 
-export function generateResumeStructuredData() {
-  const person = generatePersonStructuredData();
+export function generateResumeStructuredData(data: ResumeData, url: string) {
+  const person = generatePersonStructuredData(data);
 
   return {
     "@context": "https://schema.org",
@@ -81,8 +72,8 @@ export function generateResumeStructuredData() {
     dateModified: new Date().toISOString(),
     mainEntity: person,
     about: person,
-    name: `${RESUME_DATA.name} - Professional Resume`,
-    description: `Professional resume and portfolio of ${RESUME_DATA.name}, ${RESUME_DATA.about}`,
-    url: RESUME_DATA.personalWebsiteUrl,
+    name: `${data.name} - Professional Resume`,
+    description: `Professional resume and portfolio of ${data.name}, ${data.about}`,
+    url,
   };
 }

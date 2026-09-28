@@ -5,13 +5,22 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = RESUME_DATA.personalWebsiteUrl;
+  const languages = { tr: `${baseUrl}/`, en: `${baseUrl}/en/` };
 
   return [
     {
-      url: baseUrl,
+      url: languages.tr,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
+      alternates: { languages },
+    },
+    {
+      url: languages.en,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.9,
+      alternates: { languages },
     },
   ];
 }
