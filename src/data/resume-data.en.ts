@@ -171,7 +171,14 @@ export const RESUME_DATA_EN: ResumeData = {
   projects: [
     {
       title: "Gözcü — Aerial Target Detection",
-      techStack: ["Python", "YOLO11", "PyTorch", "Grounding DINO", "OpenCV", "Google Colab (L4)"],
+      techStack: [
+        "Python",
+        "YOLO11",
+        "PyTorch",
+        "Grounding DINO",
+        "OpenCV",
+        "Google Colab (L4)",
+      ],
       description:
         "Detects aircraft, helicopters, UAVs and missiles from a phone camera. v1 (YOLO11n): mAP50 0.775. v2: 88,000+ image pool from DVIDS, Wikimedia Commons, Roboflow and Kaggle; near-duplicate removal with pHash/dHash, Grounding DINO box proposals, two-stage visual review and a dataset balanced to equal box counts per class. YOLO11l at 960 px is training on Colab Pro L4.",
       privateSource: true,

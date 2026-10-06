@@ -191,7 +191,14 @@ export const RESUME_DATA: ResumeData = {
   projects: [
     {
       title: "Gözcü — Hava Hedefi Tespit Sistemi",
-      techStack: ["Python", "YOLO11", "PyTorch", "Grounding DINO", "OpenCV", "Google Colab (L4)"],
+      techStack: [
+        "Python",
+        "YOLO11",
+        "PyTorch",
+        "Grounding DINO",
+        "OpenCV",
+        "Google Colab (L4)",
+      ],
       description:
         "Telefon kamerasıyla uçak, helikopter, İHA ve füze tespit eden sistem. v1 (YOLO11n): mAP50 0,775. v2: DVIDS, Wikimedia Commons, Roboflow ve Kaggle'dan 88.000+ görüntülük havuz; pHash/dHash ile yakın kopya ayıklama, Grounding DINO kutu önerisi, iki aşamalı görsel denetim ve sınıf başına eşit kutu sayısıyla dengelenmiş veri seti. YOLO11l, 960 px, Colab Pro L4'te eğitiliyor.",
       privateSource: true,
