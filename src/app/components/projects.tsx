@@ -182,6 +182,8 @@ interface ProjectsProps {
  * Section component displaying all side projects
  */
 export function Projects({ title, labels, projects }: ProjectsProps) {
+  if (projects.length === 0) return null;
+
   return (
     <Section className="scroll-mb-16 print:space-y-4">
       <h2 className="text-xl font-bold" id="side-projects">

@@ -5,10 +5,10 @@ export const RESUME_DATA_EN: ResumeData = {
   ...RESUME_DATA,
   location: "Isparta, Türkiye",
   about:
-    "Computer Engineering Student | Full-Stack Developer | Go · .NET · Python · TypeScript | AI-Powered Systems",
+    "Computer Engineering Student | Full-Stack Developer | Computer Vision (YOLO) | Go · .NET · Python · TypeScript",
   jobTitle: "Full-Stack Developer",
   summary:
-    "Computer Engineering student building production full-stack platforms for real clients as a freelancer. I write network security tools and intrusion detection systems in Go, and integrate LLMs, speech recognition and computer vision models into applications. I build end-to-end systems with Next.js, NestJS, Django, ASP.NET Core and Vue, and ship them with Docker, GitHub Actions and Azure. I focus on practical software that clarifies decisions and reduces workload.",
+    "Computer Engineering student building production full-stack platforms for real clients as a freelancer. In my Gözcü project I built an 88,000+ image data pipeline and train YOLO models that detect aircraft, helicopters, UAVs and missiles from a phone camera. I write network security tools and intrusion detection systems in Go, and integrate LLMs, speech recognition and computer vision models into applications. I build end-to-end systems with Next.js, NestJS, Django, ASP.NET Core and Vue, and ship them with Docker, GitHub Actions and Azure. I focus on practical software that clarifies decisions and reduces workload.",
   education: [
     {
       school: "Isparta University of Applied Sciences (ISUBÜ)",
@@ -31,7 +31,7 @@ export const RESUME_DATA_EN: ResumeData = {
     },
     {
       organization: "Teknofest - Çelikkubbe",
-      role: "Project Team",
+      role: "Software Team — simulation and performance logging module for the YOLOv8 + OpenCV detection pipeline",
     },
     {
       organization: "Engineering Thinking Society",
@@ -132,6 +132,10 @@ export const RESUME_DATA_EN: ResumeData = {
     {
       category: "AI / ML",
       items: [
+        "YOLO (Ultralytics YOLO11 / YOLOv8)",
+        "PyTorch",
+        "OpenCV",
+        "Grounding DINO",
         "Claude API",
         "LLM integration",
         "Ollama",
@@ -166,6 +170,13 @@ export const RESUME_DATA_EN: ResumeData = {
   ],
   projects: [
     {
+      title: "Gözcü — Aerial Target Detection",
+      techStack: ["Python", "YOLO11", "PyTorch", "Grounding DINO", "OpenCV", "Google Colab (L4)"],
+      description:
+        "Detects aircraft, helicopters, UAVs and missiles from a phone camera. v1 (YOLO11n): mAP50 0.775. v2: 88,000+ image pool from DVIDS, Wikimedia Commons, Roboflow and Kaggle; near-duplicate removal with pHash/dHash, Grounding DINO box proposals, two-stage visual review and a dataset balanced to equal box counts per class. YOLO11l at 960 px is training on Colab Pro L4.",
+      privateSource: true,
+    },
+    {
       title: "Subnet Workbench",
       techStack: ["Go", "Vue 3", "TypeScript", "gopacket", "Npcap", "SSH"],
       description:
@@ -193,8 +204,8 @@ export const RESUME_DATA_EN: ResumeData = {
       description:
         "AI assistant that turns raw footage, photos and music into beat-synced, color-graded videos with motion graphics; includes a 3-layer automated quality review.",
       link: {
-        label: "github.com/HakaniOzdogan/Ai_Edit",
-        href: "https://github.com/HakaniOzdogan/Ai_Edit",
+        label: "github.com/HakaniOzdogan/AI-Video-Editor",
+        href: "https://github.com/HakaniOzdogan/AI-Video-Editor",
       },
     },
     {
@@ -212,8 +223,8 @@ export const RESUME_DATA_EN: ResumeData = {
       description:
         "Realistic interview simulation with webcam and screen recording; speech transcription, face/pose analysis (eye contact, stress signals) and coaching reports from a local LLM.",
       link: {
-        label: "github.com/HakaniOzdogan/Yapay_Zeka_Mulakat",
-        href: "https://github.com/HakaniOzdogan/Yapay_Zeka_Mulakat",
+        label: "github.com/HakaniOzdogan/AI-Interview-Coach",
+        href: "https://github.com/HakaniOzdogan/AI-Interview-Coach",
       },
     },
     {
@@ -231,8 +242,8 @@ export const RESUME_DATA_EN: ResumeData = {
       description:
         "Full-stack HR automation unifying auth/RBAC, ATS, CV parsing, candidate matching, interviews, scorecards and AI evaluation (v1.0.0).",
       link: {
-        label: "github.com/HakaniOzdogan/Insan_kaynaklari_otomasyon",
-        href: "https://github.com/HakaniOzdogan/Insan_kaynaklari_otomasyon",
+        label: "github.com/HakaniOzdogan/AI-Recruitment-Platform",
+        href: "https://github.com/HakaniOzdogan/AI-Recruitment-Platform",
       },
     },
     {

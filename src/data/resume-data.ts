@@ -6,10 +6,10 @@ export const RESUME_DATA: ResumeData = {
   location: "Isparta, Türkiye",
   locationLink: "https://www.google.com/maps/place/Isparta",
   about:
-    "Bilgisayar Mühendisliği Öğrencisi | Full-Stack Geliştirici | Go · .NET · Python · TypeScript | AI Destekli Sistemler",
+    "Bilgisayar Mühendisliği Öğrencisi | Full-Stack Geliştirici | Görüntü İşleme (YOLO) | Go · .NET · Python · TypeScript",
   jobTitle: "Full-Stack Geliştirici",
   summary:
-    "Bilgisayar Mühendisliği öğrencisiyim. Freelance olarak gerçek müşteriler için canlıda çalışan full-stack platformlar geliştiriyorum; Go ile ağ güvenliği araçları ve saldırı tespit sistemleri yazıyor, LLM, konuşma tanıma ve bilgisayarlı görü modellerini uygulamalara entegre ediyorum. Next.js, NestJS, Django, ASP.NET Core ve Vue ile uçtan uca sistemler kurup Docker, GitHub Actions ve Azure ile yayına alıyorum. Karar süreçlerini netleştiren ve iş yükünü azaltan pratik yazılımlar üretmeye odaklanıyorum.",
+    "Bilgisayar Mühendisliği öğrencisiyim. Freelance olarak gerçek müşteriler için canlıda çalışan full-stack platformlar geliştiriyorum; telefon kamerasıyla uçak, helikopter, İHA ve füze tespit eden Gözcü projesinde 88.000+ görüntülük veri hattı kurup YOLO modelleri eğitiyorum. Go ile ağ güvenliği araçları ve saldırı tespit sistemleri yazıyor, LLM, konuşma tanıma ve bilgisayarlı görü modellerini uygulamalara entegre ediyorum. Next.js, NestJS, Django, ASP.NET Core ve Vue ile uçtan uca sistemler kurup Docker, GitHub Actions ve Azure ile yayına alıyorum. Karar süreçlerini netleştiren ve iş yükünü azaltan pratik yazılımlar üretmeye odaklanıyorum.",
   avatarUrl: "https://github.com/HakaniOzdogan.png",
   personalWebsiteUrl: "https://hakaniozdogan.github.io",
   resumePdfUrl: "/Hakan_Islam_Ozdogan_CV.pdf",
@@ -51,7 +51,7 @@ export const RESUME_DATA: ResumeData = {
     },
     {
       organization: "Teknofest - Çelikkubbe",
-      role: "Proje Yapım Ekibi",
+      role: "Yazılım Ekibi — YOLOv8 + OpenCV tespit hattı için simülasyon ve performans loglama modülü",
     },
     {
       organization: "Mühendis Düşünce Topluluğu",
@@ -152,6 +152,10 @@ export const RESUME_DATA: ResumeData = {
     {
       category: "AI / ML",
       items: [
+        "YOLO (Ultralytics YOLO11 / YOLOv8)",
+        "PyTorch",
+        "OpenCV",
+        "Grounding DINO",
         "Claude API",
         "LLM entegrasyonu",
         "Ollama",
@@ -186,6 +190,13 @@ export const RESUME_DATA: ResumeData = {
   ],
   projects: [
     {
+      title: "Gözcü — Hava Hedefi Tespit Sistemi",
+      techStack: ["Python", "YOLO11", "PyTorch", "Grounding DINO", "OpenCV", "Google Colab (L4)"],
+      description:
+        "Telefon kamerasıyla uçak, helikopter, İHA ve füze tespit eden sistem. v1 (YOLO11n): mAP50 0,775. v2: DVIDS, Wikimedia Commons, Roboflow ve Kaggle'dan 88.000+ görüntülük havuz; pHash/dHash ile yakın kopya ayıklama, Grounding DINO kutu önerisi, iki aşamalı görsel denetim ve sınıf başına eşit kutu sayısıyla dengelenmiş veri seti. YOLO11l, 960 px, Colab Pro L4'te eğitiliyor.",
+      privateSource: true,
+    },
+    {
       title: "Subnet Workbench",
       techStack: ["Go", "Vue 3", "TypeScript", "gopacket", "Npcap", "SSH"],
       description:
@@ -213,8 +224,8 @@ export const RESUME_DATA: ResumeData = {
       description:
         "Ham video, fotoğraf ve müzikten beat-sync kurgu, renk düzeltme ve motion grafik içeren videolar üreten AI asistanı; 3 katmanlı otomatik kalite denetimi içerir.",
       link: {
-        label: "github.com/HakaniOzdogan/Ai_Edit",
-        href: "https://github.com/HakaniOzdogan/Ai_Edit",
+        label: "github.com/HakaniOzdogan/AI-Video-Editor",
+        href: "https://github.com/HakaniOzdogan/AI-Video-Editor",
       },
     },
     {
@@ -232,8 +243,8 @@ export const RESUME_DATA: ResumeData = {
       description:
         "Webcam ve ekran kaydıyla gerçekçi mülakat simülasyonu; konuşma transkripsiyonu, yüz/duruş analizi (göz teması, stres sinyalleri) ve yerel LLM ile koçluk raporu.",
       link: {
-        label: "github.com/HakaniOzdogan/Yapay_Zeka_Mulakat",
-        href: "https://github.com/HakaniOzdogan/Yapay_Zeka_Mulakat",
+        label: "github.com/HakaniOzdogan/AI-Interview-Coach",
+        href: "https://github.com/HakaniOzdogan/AI-Interview-Coach",
       },
     },
     {
@@ -251,8 +262,8 @@ export const RESUME_DATA: ResumeData = {
       description:
         "Auth/RBAC, ATS, CV ayrıştırma, aday eşleştirme, mülakat, scorecard ve AI değerlendirme akışlarını birleştiren full-stack İK otomasyonu (v1.0.0).",
       link: {
-        label: "github.com/HakaniOzdogan/Insan_kaynaklari_otomasyon",
-        href: "https://github.com/HakaniOzdogan/Insan_kaynaklari_otomasyon",
+        label: "github.com/HakaniOzdogan/AI-Recruitment-Platform",
+        href: "https://github.com/HakaniOzdogan/AI-Recruitment-Platform",
       },
     },
     {
