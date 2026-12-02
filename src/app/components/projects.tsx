@@ -23,24 +23,30 @@ function displayUrl(url: string) {
 interface ProjectLinkProps {
   title: string;
   link?: string;
+  /** On-site project page; opens in the same tab */
+  page?: string;
+}
+
+/** Props that open external links in a new tab and on-site pages in place */
+function linkTarget(internal: boolean) {
+  return internal ? {} : { target: "_blank", rel: "noopener noreferrer" };
 }
 
 /**
  * Renders project title with optional link and status indicator
  */
-function ProjectLink({ title, link }: ProjectLinkProps) {
-  if (!link) {
+function ProjectLink({ title, link, page }: ProjectLinkProps) {
+  if (!link && !page) {
     return <span>{title}</span>;
   }
 
   return (
     <>
       <a
-        href={link}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={page ?? link}
+        {...linkTarget(Boolean(page))}
         className="inline-flex items-center gap-1 hover:underline"
-        aria-label={`${title} project (opens in new tab)`}
+        aria-label={page ? title : `${title} project (opens in new tab)`}
       >
         {title}
         <span
@@ -53,7 +59,7 @@ function ProjectLink({ title, link }: ProjectLinkProps) {
         className="hidden break-all font-mono text-xs underline print:block print:text-[9px]"
         aria-hidden="true"
       >
-        {displayUrl(link)}
+        {link && displayUrl(link)}
       </div>
     </>
   );
@@ -147,15 +153,16 @@ interface ProjectCardProps {
  * Card component displaying project information
  */
 function ProjectCard({ project, labels }: ProjectCardProps) {
-  const { title, description, techStack, link, demo, image, outcome } = project;
+  const { title, description, techStack, link, demo, image, outcome, slug } =
+    project;
+  const page = slug ? `/projeler/${slug}/` : undefined;
 
   return (
     <Card className="flex h-full flex-col overflow-hidden border p-3">
       {image && (
         <a
-          href={link?.href ?? demo}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={page ?? link?.href ?? demo}
+          {...linkTarget(Boolean(page))}
           className="-mx-3 -mt-3 mb-3 block border-b print:hidden"
           tabIndex={-1}
         >
@@ -171,7 +178,7 @@ function ProjectCard({ project, labels }: ProjectCardProps) {
       <CardHeader>
         <div className="space-y-1">
           <CardTitle className="text-base">
-            <ProjectLink title={title} link={link?.href ?? demo} />
+            <ProjectLink title={title} link={link?.href ?? demo} page={page} />
           </CardTitle>
           {outcome && (
             <p className="font-mono text-xs font-semibold text-foreground print:text-[10px]">

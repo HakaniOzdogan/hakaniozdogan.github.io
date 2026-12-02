@@ -76,6 +76,8 @@ export interface ResumeData {
     demo?: string;
     /** Source code lives in a private repository */
     privateSource?: boolean;
+    /** Gets an on-site page at /projeler/<slug>/ rendering the repo README */
+    slug?: string;
     /** Shown as a large card with screenshot in the featured grid */
     featured?: boolean;
     /** Screenshot URL (hidden in print) */

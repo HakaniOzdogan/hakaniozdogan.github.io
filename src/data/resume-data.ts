@@ -214,9 +214,10 @@ export const RESUME_DATA: ResumeData = {
       ],
       description:
         "Telefon kamerasıyla uçak, helikopter, İHA ve füze tespiti. v1'in hata analizi zayıf halkanın veri olduğunu gösterdi (füzede yalnızca 366 örnek). v2 için 88.000+ görüntülük havuz kurdum: pHash/dHash ile yakın kopya ayıklama, Grounding DINO kutu önerisi, iki aşamalı görsel denetim ve sınıf başına eşit kutu. YOLO11l, 960 px.",
+      slug: "gozcu",
       link: {
         label: "github.com/HakaniOzdogan/Gozcu",
-        href: "https://github.com/HakaniOzdogan/Gozcu#readme",
+        href: "https://github.com/HakaniOzdogan/Gozcu",
       },
     },
     {
@@ -235,9 +236,10 @@ export const RESUME_DATA: ResumeData = {
       ],
       description:
         "Ham video, fotoğraf ve müzikten müziğin ritmine göre kesilmiş, renk düzeltmeli reklam videoları üreten masaüstü uygulaması. Sahneler Claude Vision ile puanlanıp seçilir, 3 katmanlı kalite denetimi yapılır, düzeltmeler sohbetle istenir.",
+      slug: "ai-video-editor",
       link: {
         label: "github.com/HakaniOzdogan/AI-Video-Editor",
-        href: "https://github.com/HakaniOzdogan/AI-Video-Editor#readme",
+        href: "https://github.com/HakaniOzdogan/AI-Video-Editor",
       },
     },
     {
@@ -258,9 +260,10 @@ export const RESUME_DATA: ResumeData = {
       ],
       description:
         "Kamera karşısında gerçekçi mülakat provası: göz teması, duruş ve konuşma hızı gerçek zamanlı ölçülür, cevaplar Türkçe dahil yazıya dökülür ve yerel LLM her geri bildirimi kanıtıyla birlikte verir.",
+      slug: "ai-interview-coach",
       link: {
         label: "github.com/HakaniOzdogan/AI-Interview-Coach",
-        href: "https://github.com/HakaniOzdogan/AI-Interview-Coach#readme",
+        href: "https://github.com/HakaniOzdogan/AI-Interview-Coach",
       },
     },
     {
@@ -281,9 +284,10 @@ export const RESUME_DATA: ResumeData = {
       ],
       description:
         "İlandan teklife tüm işe alım süreci tek panelde: otomatik CV ayrıştırma, aday–ilan eşleştirme, AI destekli mülakat ve yapılandırılmış puan kartı. Rol bazlı yetkilendirme ve KVKK denetim izi.",
+      slug: "ai-recruitment-platform",
       link: {
         label: "github.com/HakaniOzdogan/AI-Recruitment-Platform",
-        href: "https://github.com/HakaniOzdogan/AI-Recruitment-Platform#readme",
+        href: "https://github.com/HakaniOzdogan/AI-Recruitment-Platform",
       },
     },
     {
@@ -295,9 +299,10 @@ export const RESUME_DATA: ResumeData = {
       techStack: ["Go", "Vue 3", "TypeScript", "gopacket", "Npcap", "SSH"],
       description:
         "Subnet hesaplama, port/ağ tarama, Wireshark benzeri paket yakalama, SMTP alıcısı ve canlı IDS monitörünü tek arayüzde toplayan ağ aracı. Protokoller yalnızca net/bufio ile elle yazıldı.",
+      slug: "subnet-workbench",
       link: {
         label: "github.com/HakaniOzdogan/Go_Ip_Planner",
-        href: "https://github.com/HakaniOzdogan/Go_Ip_Planner#readme",
+        href: "https://github.com/HakaniOzdogan/Go_Ip_Planner",
       },
     },
     {
@@ -307,9 +312,10 @@ export const RESUME_DATA: ResumeData = {
       techStack: ["Python", "OpenRouter", "pandas", "İstatistik"],
       description:
         "Qwen ve Mistral ailelerinden 6 model, 100 Türkçe soru ve 4 temperature/top_p ayarında aile dışı bir hakem modelle puanlandı. Bulgular: doğruluğu aileden çok fiyat kademesi belirliyor (13,1 vs 3,2 puan); önerilen model en iyilerle istatistiksel olarak eşit ve 1,5–6 kat ucuz.",
+      slug: "llm-judge",
       link: {
         label: "github.com/HakaniOzdogan/LLM-Judge-Odev",
-        href: "https://github.com/HakaniOzdogan/LLM-Judge-Odev#readme",
+        href: "https://github.com/HakaniOzdogan/LLM-Judge-Odev",
       },
       demo: "https://hakaniozdogan.github.io/LLM-Judge-Odev/rapor/model_karnesi.html",
     },
@@ -318,9 +324,10 @@ export const RESUME_DATA: ResumeData = {
       techStack: ["Go", "Vue", "Prometheus", "Npcap"],
       description:
         "Ağ (NIDS) ve host (HIDS) tabanlı saldırı tespit sistemi: imza + anomali tespiti, korelasyon/skorlama motoru, bildirim katmanı ve canlı izleme paneli.",
+      slug: "go-ids",
       link: {
         label: "github.com/HakaniOzdogan/IDS---Intrusion-Detection-System--",
-        href: "https://github.com/HakaniOzdogan/IDS---Intrusion-Detection-System--#readme",
+        href: "https://github.com/HakaniOzdogan/IDS---Intrusion-Detection-System--",
       },
     },
     {
@@ -328,9 +335,10 @@ export const RESUME_DATA: ResumeData = {
       techStack: ["Python", "XLM-RoBERTa", "PyTorch", "scikit-learn"],
       description:
         "Web alan adlarını TR/EN içerikten 64 kategoriye ayıran model; phishing tespiti, aktif öğrenme ve otomatik etiket temizleme süreçleriyle.",
+      slug: "domain-classifier",
       link: {
         label: "github.com/HakaniOzdogan/go-weborganizer-proje4",
-        href: "https://github.com/HakaniOzdogan/go-weborganizer-proje4#readme",
+        href: "https://github.com/HakaniOzdogan/go-weborganizer-proje4",
       },
     },
     {
@@ -344,9 +352,10 @@ export const RESUME_DATA: ResumeData = {
       ],
       description:
         "Matbaacılar için davetiye metni üretimi ve sipariş yönetimi: tamamen yerel LLM (Ollama + Qwen 2.5) ile SSE üzerinden canlı akan metin, müşteri onaylı sipariş akışı ve BullMQ kuyruğuyla PDF üretimi.",
+      slug: "davetiye-ai",
       link: {
         label: "github.com/HakaniOzdogan/Ai_Davetiye_Sistemi",
-        href: "https://github.com/HakaniOzdogan/Ai_Davetiye_Sistemi#readme",
+        href: "https://github.com/HakaniOzdogan/Ai_Davetiye_Sistemi",
       },
     },
     {
@@ -354,9 +363,10 @@ export const RESUME_DATA: ResumeData = {
       techStack: ["FastAPI", "Claude API", "Twilio", "PostgreSQL", "Docker"],
       description:
         "Sakinlerin WhatsApp mesajlarını Claude ile arıza/aidat/şikayet olarak sınıflandırıp yanıtlayan, yönetici paneli ve toplu duyuru içeren site yönetim sistemi.",
+      slug: "site-asistan",
       link: {
         label: "github.com/HakaniOzdogan/Site_Asistan",
-        href: "https://github.com/HakaniOzdogan/Site_Asistan#readme",
+        href: "https://github.com/HakaniOzdogan/Site_Asistan",
       },
     },
     {
@@ -364,9 +374,10 @@ export const RESUME_DATA: ResumeData = {
       techStack: ["Python", "Streamlit", "Google Maps API", "Folium"],
       description:
         "Tarihi Yarımada'daki 15 lokasyon için Karınca Kolonisi Algoritması (ACO) ile en kısa tur rotası; interaktif harita ve yakınsama grafikleri.",
+      slug: "istanbul-rota",
       link: {
         label: "github.com/HakaniOzdogan/Istanbul_Tur",
-        href: "https://github.com/HakaniOzdogan/Istanbul_Tur#readme",
+        href: "https://github.com/HakaniOzdogan/Istanbul_Tur",
       },
     },
     {
@@ -374,9 +385,10 @@ export const RESUME_DATA: ResumeData = {
       techStack: ["ASP.NET Core MVC", "EF Core", "SQL Server", "Identity"],
       description:
         "Admin paneli, sepet, favoriler, kupon sistemi, sipariş yönetimi ve Google OAuth girişi içeren B2C e-ticaret uygulaması.",
+      slug: "aksesuar-eticaret",
       link: {
         label: "github.com/HakaniOzdogan/AksesuarSatisSitesi",
-        href: "https://github.com/HakaniOzdogan/AksesuarSatisSitesi#readme",
+        href: "https://github.com/HakaniOzdogan/AksesuarSatisSitesi",
       },
     },
     {
@@ -384,9 +396,10 @@ export const RESUME_DATA: ResumeData = {
       techStack: [".NET MAUI", "C#", "REST API", "SQL Server"],
       description:
         "Kullanıcı/yönetici panelli film ve dizi takip uygulaması: arama-filtreleme, yorum-puanlama, sezon/bölüm ilerlemesi ve izleme geçmişi.",
+      slug: "film-dizi-takip",
       link: {
         label: "github.com/HakaniOzdogan/FilmDiziTakip",
-        href: "https://github.com/HakaniOzdogan/FilmDiziTakip#readme",
+        href: "https://github.com/HakaniOzdogan/FilmDiziTakip",
       },
     },
     {
@@ -394,9 +407,10 @@ export const RESUME_DATA: ResumeData = {
       techStack: ["Python", "Claude Code", "PowerShell"],
       description:
         "Günlük konuşma geçmişini ve git log'u okuyup kod kartı görselleriyle desteklenmiş staj günlüğünü Word belgesi olarak üreten Claude Code skill'i.",
+      slug: "staj-defteri",
       link: {
         label: "github.com/HakaniOzdogan/staj-defteri-skill",
-        href: "https://github.com/HakaniOzdogan/staj-defteri-skill#readme",
+        href: "https://github.com/HakaniOzdogan/staj-defteri-skill",
       },
     },
     {
@@ -404,9 +418,10 @@ export const RESUME_DATA: ResumeData = {
       techStack: ["Python", "Streamlit", "OpenCV", "ONNX Runtime"],
       description:
         "Topluluk stand haftası için AI fotoğraf kabini: kameradan çekilen kareyi AnimeGANv2 (ONNX) ile anime stiline çevirip kulüp çerçevesine yerleştirir, QR kodla indirilir.",
+      slug: "ai-fotograf-kabini",
       link: {
         label: "github.com/HakaniOzdogan/Klup_ai_gorunum",
-        href: "https://github.com/HakaniOzdogan/Klup_ai_gorunum#readme",
+        href: "https://github.com/HakaniOzdogan/Klup_ai_gorunum",
       },
     },
   ],

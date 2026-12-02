@@ -22,5 +22,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
       alternates: { languages },
     },
+    ...RESUME_DATA.projects
+      .filter((p) => p.slug)
+      .map((p) => ({
+        url: `${baseUrl}/projeler/${p.slug}/`,
+        lastModified: new Date(),
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      })),
   ];
 }
