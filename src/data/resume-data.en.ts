@@ -27,7 +27,7 @@ export const RESUME_DATA_EN: ResumeData = {
   activities: [
     {
       organization: "Cyber Security & AI Society",
-      role: "Board Member — built a real-time AI camera filter app for the society's booth week",
+      role: "Board Member — built an AI photo booth app for the society's booth week",
     },
     {
       organization: "Engineering Thinking Society",
@@ -196,7 +196,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "Detects aircraft, helicopters, UAVs and missiles from a phone camera. Error analysis of v1 showed the weak link was data (only 366 missile samples), so I rebuilt v2 around an 88,000+ image pool: pHash/dHash near-duplicate removal, Grounding DINO box proposals, two-stage visual review and equal boxes per class. YOLO11l at 960 px.",
       link: {
         label: "github.com/HakaniOzdogan/Gozcu",
-        href: "https://github.com/HakaniOzdogan/Gozcu",
+        href: "https://github.com/HakaniOzdogan/Gozcu#readme",
       },
     },
     {
@@ -217,7 +217,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "Desktop app that turns raw clips, photos and music into color-graded promo videos cut to the beat. Scenes are scored and picked with Claude Vision, every render passes a 3-layer quality review, and edits are requested by chat.",
       link: {
         label: "github.com/HakaniOzdogan/AI-Video-Editor",
-        href: "https://github.com/HakaniOzdogan/AI-Video-Editor",
+        href: "https://github.com/HakaniOzdogan/AI-Video-Editor#readme",
       },
     },
     {
@@ -240,7 +240,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "Realistic on-camera interview practice: eye contact, posture and speaking pace are measured in real time, answers are transcribed (Turkish included) and a local LLM backs every piece of feedback with evidence.",
       link: {
         label: "github.com/HakaniOzdogan/AI-Interview-Coach",
-        href: "https://github.com/HakaniOzdogan/AI-Interview-Coach",
+        href: "https://github.com/HakaniOzdogan/AI-Interview-Coach#readme",
       },
     },
     {
@@ -263,7 +263,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "The whole hiring flow from job posting to offer in one panel: automatic CV parsing, candidate–job matching, AI-assisted interviews and structured scorecards. Role-based access and a KVKK audit trail.",
       link: {
         label: "github.com/HakaniOzdogan/AI-Recruitment-Platform",
-        href: "https://github.com/HakaniOzdogan/AI-Recruitment-Platform",
+        href: "https://github.com/HakaniOzdogan/AI-Recruitment-Platform#readme",
       },
     },
     {
@@ -277,7 +277,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "Network toolkit combining subnet calculation, port/network scanning, Wireshark-like packet capture, an SMTP receiver and a live IDS monitor in one UI. Protocols hand-written on net/bufio only.",
       link: {
         label: "github.com/HakaniOzdogan/Go_Ip_Planner",
-        href: "https://github.com/HakaniOzdogan/Go_Ip_Planner",
+        href: "https://github.com/HakaniOzdogan/Go_Ip_Planner#readme",
       },
     },
     {
@@ -289,7 +289,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "6 Qwen and Mistral models × 100 Turkish questions × 4 temperature/top_p settings, scored by an out-of-family judge. Findings: price tier drives accuracy far more than model family (13.1 vs 3.2 pts); the recommended model ties the best statistically at 1.5–6× lower cost.",
       link: {
         label: "github.com/HakaniOzdogan/LLM-Judge-Odev",
-        href: "https://github.com/HakaniOzdogan/LLM-Judge-Odev",
+        href: "https://github.com/HakaniOzdogan/LLM-Judge-Odev#readme",
       },
       demo: "https://hakaniozdogan.github.io/LLM-Judge-Odev/rapor/model_karnesi.html",
     },
@@ -300,7 +300,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "Network (NIDS) and host (HIDS) based intrusion detection: signature + anomaly detection, correlation/scoring engine, alerting layer and a live monitoring dashboard.",
       link: {
         label: "github.com/HakaniOzdogan/IDS---Intrusion-Detection-System--",
-        href: "https://github.com/HakaniOzdogan/IDS---Intrusion-Detection-System--",
+        href: "https://github.com/HakaniOzdogan/IDS---Intrusion-Detection-System--#readme",
       },
     },
     {
@@ -310,7 +310,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "Model classifying web domains into 64 categories from TR/EN content, with phishing detection, active learning and automated label cleaning.",
       link: {
         label: "github.com/HakaniOzdogan/go-weborganizer-proje4",
-        href: "https://github.com/HakaniOzdogan/go-weborganizer-proje4",
+        href: "https://github.com/HakaniOzdogan/go-weborganizer-proje4#readme",
       },
     },
     {
@@ -323,10 +323,10 @@ export const RESUME_DATA_EN: ResumeData = {
         "Docker",
       ],
       description:
-        "Invitation design and order platform for print shops: local LLM text generation (no data leaves the server), customer and printer editor modes, print-ready PDF/X-1a output (CMYK, 300 DPI, bleed).",
+        "Invitation text generation and order management for print shops: a fully local LLM (Ollama + Qwen 2.5) streams text over SSE, orders go through customer approval, and PDFs are produced by a BullMQ queue.",
       link: {
         label: "github.com/HakaniOzdogan/Ai_Davetiye_Sistemi",
-        href: "https://github.com/HakaniOzdogan/Ai_Davetiye_Sistemi",
+        href: "https://github.com/HakaniOzdogan/Ai_Davetiye_Sistemi#readme",
       },
     },
     {
@@ -336,7 +336,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "Residents' WhatsApp messages are classified by Claude (maintenance / dues / complaint) and answered automatically; includes a manager dashboard and bulk announcements.",
       link: {
         label: "github.com/HakaniOzdogan/Site_Asistan",
-        href: "https://github.com/HakaniOzdogan/Site_Asistan",
+        href: "https://github.com/HakaniOzdogan/Site_Asistan#readme",
       },
     },
     {
@@ -346,7 +346,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "Shortest tour across 15 landmarks of Istanbul's Historic Peninsula using Ant Colony Optimization (ACO); interactive map and convergence charts.",
       link: {
         label: "github.com/HakaniOzdogan/Istanbul_Tur",
-        href: "https://github.com/HakaniOzdogan/Istanbul_Tur",
+        href: "https://github.com/HakaniOzdogan/Istanbul_Tur#readme",
       },
     },
     {
@@ -356,7 +356,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "B2C e-commerce app with admin panel, cart, favorites, coupon system, order management and Google OAuth sign-in.",
       link: {
         label: "github.com/HakaniOzdogan/AksesuarSatisSitesi",
-        href: "https://github.com/HakaniOzdogan/AksesuarSatisSitesi",
+        href: "https://github.com/HakaniOzdogan/AksesuarSatisSitesi#readme",
       },
     },
     {
@@ -366,7 +366,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "Movie and TV tracker with user/admin panels: search and filtering, reviews and ratings, season/episode progress and watch history.",
       link: {
         label: "github.com/HakaniOzdogan/FilmDiziTakip",
-        href: "https://github.com/HakaniOzdogan/FilmDiziTakip",
+        href: "https://github.com/HakaniOzdogan/FilmDiziTakip#readme",
       },
     },
     {
@@ -376,17 +376,17 @@ export const RESUME_DATA_EN: ResumeData = {
         "Claude Code skill that reads the day's conversation history and git log and produces an internship logbook as a Word document with rendered code-card images.",
       link: {
         label: "github.com/HakaniOzdogan/staj-defteri-skill",
-        href: "https://github.com/HakaniOzdogan/staj-defteri-skill",
+        href: "https://github.com/HakaniOzdogan/staj-defteri-skill#readme",
       },
     },
     {
-      title: "AI Camera Filter",
+      title: "AI Photo Booth",
       techStack: ["Python", "Streamlit", "OpenCV", "ONNX Runtime"],
       description:
-        "Real-time app for the society's booth week that turns camera footage into an animated style inside a branded frame.",
+        "AI photo booth for the society's booth week: turns a captured photo into anime style with AnimeGANv2 (ONNX) inside a branded frame, downloadable via QR code.",
       link: {
         label: "github.com/HakaniOzdogan/Klup_ai_gorunum",
-        href: "https://github.com/HakaniOzdogan/Klup_ai_gorunum",
+        href: "https://github.com/HakaniOzdogan/Klup_ai_gorunum#readme",
       },
     },
   ],
