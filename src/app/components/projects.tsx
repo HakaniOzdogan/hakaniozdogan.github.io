@@ -147,15 +147,37 @@ interface ProjectCardProps {
  * Card component displaying project information
  */
 function ProjectCard({ project, labels }: ProjectCardProps) {
-  const { title, description, techStack, link, demo } = project;
+  const { title, description, techStack, link, demo, image, outcome } = project;
 
   return (
     <Card className="flex h-full flex-col overflow-hidden border p-3">
+      {image && (
+        <a
+          href={link?.href ?? demo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="-mx-3 -mt-3 mb-3 block border-b print:hidden"
+          tabIndex={-1}
+        >
+          {/* biome-ignore lint/performance/noImgElement: static export, images are remote screenshots */}
+          <img
+            src={image}
+            alt={title}
+            loading="lazy"
+            className="aspect-video w-full object-cover object-top"
+          />
+        </a>
+      )}
       <CardHeader>
         <div className="space-y-1">
           <CardTitle className="text-base">
             <ProjectLink title={title} link={link?.href ?? demo} />
           </CardTitle>
+          {outcome && (
+            <p className="font-mono text-xs font-semibold text-foreground print:text-[10px]">
+              {outcome}
+            </p>
+          )}
           <CardDescription
             className="text-pretty font-mono text-xs print:text-[10px]"
             aria-label="Project description"
@@ -174,35 +196,77 @@ function ProjectCard({ project, labels }: ProjectCardProps) {
 
 interface ProjectsProps {
   title: string;
-  labels: ProjectMetaProps["labels"];
+  labels: ProjectMetaProps["labels"] &
+    Pick<UiStrings, "featuredProjects" | "otherProjects">;
   projects: ResumeData["projects"];
 }
 
+interface ProjectGridProps {
+  id: string;
+  projects: ResumeData["projects"];
+  labels: ProjectMetaProps["labels"];
+}
+
+function ProjectGrid({ id, projects, labels }: ProjectGridProps) {
+  return (
+    <div
+      className="-mx-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 print:grid-cols-2 print:gap-2"
+      role="feed"
+      aria-labelledby={id}
+    >
+      {projects.map((project) => (
+        <article
+          key={project.title}
+          className="h-full break-inside-avoid transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm print:hover:translate-y-0 print:hover:shadow-none"
+        >
+          <ProjectCard project={project} labels={labels} />
+        </article>
+      ))}
+    </div>
+  );
+}
+
 /**
- * Section component displaying all side projects
+ * Section component displaying featured projects first, then the rest
  */
 export function Projects({ title, labels, projects }: ProjectsProps) {
   if (projects.length === 0) return null;
 
+  const featured = projects.filter((p) => p.featured);
+  const others = projects.filter((p) => !p.featured);
+
+  // No featured projects (tailored CV variants): keep the original flat grid
+  if (featured.length === 0) {
+    return (
+      <Section className="scroll-mb-16 print:space-y-4">
+        <h2 className="text-xl font-bold" id="side-projects">
+          {title}
+        </h2>
+        <ProjectGrid id="side-projects" projects={others} labels={labels} />
+      </Section>
+    );
+  }
+
   return (
-    <Section className="scroll-mb-16 print:space-y-4">
-      <h2 className="text-xl font-bold" id="side-projects">
-        {title}
-      </h2>
-      <div
-        className="-mx-3 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 print:grid-cols-2 print:gap-2"
-        role="feed"
-        aria-labelledby="side-projects"
-      >
-        {projects.map((project) => (
-          <article
-            key={project.title}
-            className="h-full break-inside-avoid transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm print:hover:translate-y-0 print:hover:shadow-none"
-          >
-            <ProjectCard project={project} labels={labels} />
-          </article>
-        ))}
-      </div>
-    </Section>
+    <>
+      <Section className="scroll-mb-16 print:space-y-4">
+        <h2 className="text-xl font-bold" id="featured-projects">
+          {labels.featuredProjects}
+        </h2>
+        <ProjectGrid
+          id="featured-projects"
+          projects={featured}
+          labels={labels}
+        />
+      </Section>
+      {others.length > 0 && (
+        <Section className="scroll-mb-16 print:space-y-4">
+          <h2 className="text-xl font-bold" id="side-projects">
+            {labels.otherProjects}
+          </h2>
+          <ProjectGrid id="side-projects" projects={others} labels={labels} />
+        </Section>
+      )}
+    </>
   );
 }

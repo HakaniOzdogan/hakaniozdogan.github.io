@@ -155,12 +155,18 @@ export const RESUME_DATA_LOGO: ResumeData = {
   projects: [
     {
       ...projectsByTitle["AI Destekli İK Otomasyonu"],
+      featured: false,
+      image: undefined,
+      outcome: undefined,
       techStack: [".NET 8", "EF Core", "PostgreSQL", "xUnit", "GitHub Actions"],
       description:
         "**xUnit unit + entegrasyon testleri ve CI hattıyla** .NET 8 İK sistemi: aday takibi (ATS), CV ayrıştırma, eşleştirme, mülakat ve scorecard; JWT/RBAC, audit log.",
     },
     {
       ...projectsByTitle["AI Mülakat Hazırlık Platformu"],
+      featured: false,
+      image: undefined,
+      outcome: undefined,
       techStack: [".NET 8", "Clean Architecture", "EF Core", "xUnit", "Docker"],
       description:
         "**Clean Architecture ile katmanlı .NET 8 backend** (Api / Application / Domain / Infrastructure) ve ayrı Python konuşma tanıma servisi; xUnit ve performans testleri.",

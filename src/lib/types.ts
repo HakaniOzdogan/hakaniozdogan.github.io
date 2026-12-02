@@ -76,5 +76,11 @@ export interface ResumeData {
     demo?: string;
     /** Source code lives in a private repository */
     privateSource?: boolean;
+    /** Shown as a large card with screenshot in the featured grid */
+    featured?: boolean;
+    /** Screenshot URL (hidden in print) */
+    image?: string;
+    /** One-line measured result, e.g. "mAP50 0.775 → 0.913" */
+    outcome?: string;
   }>;
 }

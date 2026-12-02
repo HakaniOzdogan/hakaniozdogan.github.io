@@ -30,10 +30,6 @@ export const RESUME_DATA_EN: ResumeData = {
       role: "Board Member — built a real-time AI camera filter app for the society's booth week",
     },
     {
-      organization: "Teknofest - Çelikkubbe",
-      role: "Software Team — simulation and performance logging module for the YOLOv8 + OpenCV detection pipeline",
-    },
-    {
       organization: "Engineering Thinking Society",
       role: "Member",
     },
@@ -45,7 +41,8 @@ export const RESUME_DATA_EN: ResumeData = {
   work: [
     {
       company: "KongreHub — Academic Congress Platform",
-      badges: ["Freelance", "Team of 4"],
+      link: "https://www.cocukhemsireligi2027.com/tr",
+      badges: ["Freelance", "Team of 4", "Live"],
       title: "Full-Stack Developer",
       start: "Sep 2026",
       end: null,
@@ -86,6 +83,18 @@ export const RESUME_DATA_EN: ResumeData = {
         "Multilingual (TR/EN) domain classifier: 64 categories with XLM-RoBERTa, phishing detection, active learning and label cleaning",
         "DNS Checker: record lookup and DNS propagation checks across multiple resolvers",
         "PostgreSQL SQL Runner with audit log dashboard (JWT, whitelist/blacklist checks) and a layered apartment management system",
+      ],
+    },
+    {
+      company: "TEKNOFEST 2026 — Çelikkubbe Air Defense Systems",
+      badges: ["Team", "Defense"],
+      title: "Software Team (Python, YOLOv8, OpenCV)",
+      start: "Mar 2026",
+      end: "Apr 2026",
+      description:
+        "Software for an air-defense system that detects targets by camera and tells friend from foe.",
+      highlights: [
+        "Built the simulation and performance-logging module for the YOLOv8 + OpenCV detection pipeline, making its output measurable",
       ],
     },
   ],
@@ -171,6 +180,10 @@ export const RESUME_DATA_EN: ResumeData = {
   projects: [
     {
       title: "Gözcü — Aerial Target Detection",
+      featured: true,
+      image:
+        "https://raw.githubusercontent.com/HakaniOzdogan/Gozcu/main/docs/gorseller/egitim_egrileri_v1_v2.png",
+      outcome: "v1 → v2: mAP50 0.775 → 0.913 · recall 0.685 → 0.857",
       techStack: [
         "Python",
         "YOLO11",
@@ -180,26 +193,18 @@ export const RESUME_DATA_EN: ResumeData = {
         "Google Colab (L4)",
       ],
       description:
-        "Detects aircraft, helicopters, UAVs and missiles from a phone camera. v1 (YOLO11n): mAP50 0.775. v2: 88,000+ image pool from DVIDS, Wikimedia Commons, Roboflow and Kaggle; near-duplicate removal with pHash/dHash, Grounding DINO box proposals, two-stage visual review and a dataset balanced to equal box counts per class. YOLO11l at 960 px is training on Colab Pro L4.",
-      privateSource: true,
-    },
-    {
-      title: "Subnet Workbench",
-      techStack: ["Go", "Vue 3", "TypeScript", "gopacket", "Npcap", "SSH"],
-      description:
-        "Network toolkit combining subnet calculation, port/network scanning, Wireshark-like packet capture, an SMTP receiver and a live IDS monitor in one UI. Protocols written without third-party libraries.",
-      demo: "https://frontend-theta-five-15.vercel.app",
-      privateSource: true,
-    },
-    {
-      title: "Go IDS — Intrusion Detection System",
-      techStack: ["Go", "Vue", "Prometheus", "Npcap"],
-      description:
-        "Network (NIDS) and host (HIDS) based intrusion detection: signature + anomaly detection, correlation/scoring engine, alerting layer and a live monitoring dashboard.",
-      privateSource: true,
+        "Detects aircraft, helicopters, UAVs and missiles from a phone camera. Error analysis of v1 showed the weak link was data (only 366 missile samples), so I rebuilt v2 around an 88,000+ image pool: pHash/dHash near-duplicate removal, Grounding DINO box proposals, two-stage visual review and equal boxes per class. YOLO11l at 960 px.",
+      link: {
+        label: "github.com/HakaniOzdogan/Gozcu",
+        href: "https://github.com/HakaniOzdogan/Gozcu",
+      },
     },
     {
       title: "AI Video Editor",
+      featured: true,
+      image:
+        "https://raw.githubusercontent.com/HakaniOzdogan/AI-Video-Editor/main/docs/images/03-editor.png",
+      outcome: "Raw footage to beat-synced 4K video; every render graded A–F",
       techStack: [
         "Python",
         "Electron",
@@ -209,7 +214,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "DaVinci Resolve",
       ],
       description:
-        "AI assistant that turns raw footage, photos and music into beat-synced, color-graded videos with motion graphics; includes a 3-layer automated quality review.",
+        "Desktop app that turns raw clips, photos and music into color-graded promo videos cut to the beat. Scenes are scored and picked with Claude Vision, every render passes a 3-layer quality review, and edits are requested by chat.",
       link: {
         label: "github.com/HakaniOzdogan/AI-Video-Editor",
         href: "https://github.com/HakaniOzdogan/AI-Video-Editor",
@@ -217,6 +222,10 @@ export const RESUME_DATA_EN: ResumeData = {
     },
     {
       title: "AI Interview Prep Platform",
+      featured: true,
+      image:
+        "https://raw.githubusercontent.com/HakaniOzdogan/AI-Interview-Coach/main/docs/images/03-rapor-ozet.png",
+      outcome: "AI runs fully local; no interview data leaves the machine",
       techStack: [
         ".NET 8",
         "React",
@@ -228,7 +237,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "Docker",
       ],
       description:
-        "Realistic interview simulation with webcam and screen recording; speech transcription, face/pose analysis (eye contact, stress signals) and coaching reports from a local LLM.",
+        "Realistic on-camera interview practice: eye contact, posture and speaking pace are measured in real time, answers are transcribed (Turkish included) and a local LLM backs every piece of feedback with evidence.",
       link: {
         label: "github.com/HakaniOzdogan/AI-Interview-Coach",
         href: "https://github.com/HakaniOzdogan/AI-Interview-Coach",
@@ -236,6 +245,10 @@ export const RESUME_DATA_EN: ResumeData = {
     },
     {
       title: "AI-Powered HR Automation",
+      featured: true,
+      image:
+        "https://raw.githubusercontent.com/HakaniOzdogan/AI-Recruitment-Platform/main/docs/images/02-ilan-eslesme.png",
+      outcome: "0–100 CV match score with reasons; a human has the final say",
       techStack: [
         ".NET 8 Web API",
         "React",
@@ -247,10 +260,47 @@ export const RESUME_DATA_EN: ResumeData = {
         "RBAC",
       ],
       description:
-        "Full-stack HR automation unifying auth/RBAC, ATS, CV parsing, candidate matching, interviews, scorecards and AI evaluation (v1.0.0).",
+        "The whole hiring flow from job posting to offer in one panel: automatic CV parsing, candidate–job matching, AI-assisted interviews and structured scorecards. Role-based access and a KVKK audit trail.",
       link: {
         label: "github.com/HakaniOzdogan/AI-Recruitment-Platform",
         href: "https://github.com/HakaniOzdogan/AI-Recruitment-Platform",
+      },
+    },
+    {
+      title: "Subnet Workbench",
+      featured: true,
+      image:
+        "https://raw.githubusercontent.com/HakaniOzdogan/Go_Ip_Planner/main/docs/screenshots/ids-monitor-tab.png",
+      outcome: "SMTP, WHOIS, DNS and port scanning built without libraries",
+      techStack: ["Go", "Vue 3", "TypeScript", "gopacket", "Npcap", "SSH"],
+      description:
+        "Network toolkit combining subnet calculation, port/network scanning, Wireshark-like packet capture, an SMTP receiver and a live IDS monitor in one UI. Protocols hand-written on net/bufio only.",
+      link: {
+        label: "github.com/HakaniOzdogan/Go_Ip_Planner",
+        href: "https://github.com/HakaniOzdogan/Go_Ip_Planner",
+      },
+    },
+    {
+      title: "LLM-as-a-Judge Model Benchmark",
+      featured: true,
+      outcome: "6 models · 2,400 judged answers · $0.59 total cost",
+      techStack: ["Python", "OpenRouter", "pandas", "Statistics"],
+      description:
+        "6 Qwen and Mistral models × 100 Turkish questions × 4 temperature/top_p settings, scored by an out-of-family judge. Findings: price tier drives accuracy far more than model family (13.1 vs 3.2 pts); the recommended model ties the best statistically at 1.5–6× lower cost.",
+      link: {
+        label: "github.com/HakaniOzdogan/LLM-Judge-Odev",
+        href: "https://github.com/HakaniOzdogan/LLM-Judge-Odev",
+      },
+      demo: "https://hakaniozdogan.github.io/LLM-Judge-Odev/rapor/model_karnesi.html",
+    },
+    {
+      title: "Go IDS — Intrusion Detection System",
+      techStack: ["Go", "Vue", "Prometheus", "Npcap"],
+      description:
+        "Network (NIDS) and host (HIDS) based intrusion detection: signature + anomaly detection, correlation/scoring engine, alerting layer and a live monitoring dashboard.",
+      link: {
+        label: "github.com/HakaniOzdogan/IDS---Intrusion-Detection-System--",
+        href: "https://github.com/HakaniOzdogan/IDS---Intrusion-Detection-System--",
       },
     },
     {
@@ -258,7 +308,26 @@ export const RESUME_DATA_EN: ResumeData = {
       techStack: ["Python", "XLM-RoBERTa", "PyTorch", "scikit-learn"],
       description:
         "Model classifying web domains into 64 categories from TR/EN content, with phishing detection, active learning and automated label cleaning.",
-      privateSource: true,
+      link: {
+        label: "github.com/HakaniOzdogan/go-weborganizer-proje4",
+        href: "https://github.com/HakaniOzdogan/go-weborganizer-proje4",
+      },
+    },
+    {
+      title: "DavetiyeAI",
+      techStack: [
+        "TypeScript",
+        "pnpm / Turborepo",
+        "Ollama",
+        "Qwen 2.5",
+        "Docker",
+      ],
+      description:
+        "Invitation design and order platform for print shops: local LLM text generation (no data leaves the server), customer and printer editor modes, print-ready PDF/X-1a output (CMYK, 300 DPI, bleed).",
+      link: {
+        label: "github.com/HakaniOzdogan/Ai_Davetiye_Sistemi",
+        href: "https://github.com/HakaniOzdogan/Ai_Davetiye_Sistemi",
+      },
     },
     {
       title: "Residential Site Assistant",
@@ -268,6 +337,16 @@ export const RESUME_DATA_EN: ResumeData = {
       link: {
         label: "github.com/HakaniOzdogan/Site_Asistan",
         href: "https://github.com/HakaniOzdogan/Site_Asistan",
+      },
+    },
+    {
+      title: "Istanbul Route Optimization",
+      techStack: ["Python", "Streamlit", "Google Maps API", "Folium"],
+      description:
+        "Shortest tour across 15 landmarks of Istanbul's Historic Peninsula using Ant Colony Optimization (ACO); interactive map and convergence charts.",
+      link: {
+        label: "github.com/HakaniOzdogan/Istanbul_Tur",
+        href: "https://github.com/HakaniOzdogan/Istanbul_Tur",
       },
     },
     {
@@ -291,28 +370,24 @@ export const RESUME_DATA_EN: ResumeData = {
       },
     },
     {
-      title: "Istanbul Route Optimization",
-      techStack: ["Python", "Streamlit", "Google Maps API", "Folium"],
-      description:
-        "Shortest tour across 15 landmarks of Istanbul's Historic Peninsula using Ant Colony Optimization (ACO); interactive map and convergence charts.",
-      link: {
-        label: "github.com/HakaniOzdogan/Istanbul_Tur",
-        href: "https://github.com/HakaniOzdogan/Istanbul_Tur",
-      },
-    },
-    {
       title: "Internship Logbook Skill",
       techStack: ["Python", "Claude Code", "PowerShell"],
       description:
         "Claude Code skill that reads the day's conversation history and git log and produces an internship logbook as a Word document with rendered code-card images.",
-      privateSource: true,
+      link: {
+        label: "github.com/HakaniOzdogan/staj-defteri-skill",
+        href: "https://github.com/HakaniOzdogan/staj-defteri-skill",
+      },
     },
     {
       title: "AI Camera Filter",
       techStack: ["Python", "Streamlit", "OpenCV", "ONNX Runtime"],
       description:
         "Real-time app for the society's booth week that turns camera footage into an animated style inside a branded frame.",
-      privateSource: true,
+      link: {
+        label: "github.com/HakaniOzdogan/Klup_ai_gorunum",
+        href: "https://github.com/HakaniOzdogan/Klup_ai_gorunum",
+      },
     },
   ],
 };

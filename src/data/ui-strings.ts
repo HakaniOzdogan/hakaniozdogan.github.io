@@ -22,6 +22,8 @@ export interface UiStrings {
   sourceCode: string;
   liveDemo: string;
   privateSource: string;
+  featuredProjects: string;
+  otherProjects: string;
   personalSite: string;
   pdfResume: string;
   command: {
@@ -58,6 +60,8 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
     sourceCode: "Kaynak kod",
     liveDemo: "Canlı demo",
     privateSource: "Kaynak kod gizli",
+    featuredProjects: "Öne Çıkan Projeler",
+    otherProjects: "Diğer Projeler",
     personalSite: "Kişisel Site",
     pdfResume: "PDF CV",
     command: {
@@ -92,6 +96,8 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
     sourceCode: "Source",
     liveDemo: "Live demo",
     privateSource: "Private source",
+    featuredProjects: "Featured Projects",
+    otherProjects: "More Projects",
     personalSite: "Personal Website",
     pdfResume: "PDF Resume",
     command: {
