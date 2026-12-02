@@ -45,7 +45,11 @@ function ProjectLink({ title, link, page }: ProjectLinkProps) {
       <a
         href={page ?? link}
         {...linkTarget(Boolean(page))}
-        className="inline-flex items-center gap-1 hover:underline"
+        className={
+          page
+            ? "inline-flex items-center gap-1 hover:underline after:absolute after:inset-0 after:content-['']"
+            : "inline-flex items-center gap-1 hover:underline"
+        }
         aria-label={page ? title : `${title} project (opens in new tab)`}
       >
         {title}
@@ -85,7 +89,7 @@ function ProjectMeta({ project, labels }: ProjectMetaProps) {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-foreground hover:underline"
+            className="relative z-10 inline-flex items-center gap-1 hover:text-foreground hover:underline"
           >
             <GitHubIcon className="size-3" aria-hidden="true" />
             {labels.sourceCode}
@@ -98,7 +102,7 @@ function ProjectMeta({ project, labels }: ProjectMetaProps) {
             href={demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 hover:text-foreground hover:underline"
+            className="relative z-10 inline-flex items-center gap-1 hover:text-foreground hover:underline"
           >
             <ExternalLinkIcon className="size-3" aria-hidden="true" />
             {labels.liveDemo}
@@ -158,7 +162,9 @@ function ProjectCard({ project, labels }: ProjectCardProps) {
   const page = slug ? `/projeler/${slug}/` : undefined;
 
   return (
-    <Card className="flex h-full flex-col overflow-hidden border p-3">
+    <Card
+      className={`relative flex h-full flex-col overflow-hidden border p-3${page ? " cursor-pointer hover:border-foreground/30" : ""}`}
+    >
       {image && (
         <a
           href={page ?? link?.href ?? demo}
