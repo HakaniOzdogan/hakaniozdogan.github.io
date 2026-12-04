@@ -70,7 +70,7 @@ export const RESUME_DATA: ResumeData = {
         "Ulusal bir tıp kongresinin kayıt, konaklama, bildiri ve ödeme süreçlerini uçtan uca yöneten platform. Frontend commit'lerinin %60'ını, backend commit'lerinin %44'ünü üstlendim.",
       highlights: [
         "Next.js + Django REST Framework mimarisi; PostgreSQL, Redis/Celery ve S3 uyumlu dosya depolama",
-        "Katılımcı kaydı ve oda tipine göre dinamik fiyatlandırma; iyzico ödeme akışı ve yasal sözleşme sayfaları",
+        "Katılımcı kaydı ve oda tipine göre dinamik fiyatlandırma; Garanti BBVA sanal POS (3D Secure) ödeme akışı ve yasal sözleşme sayfaları",
         "Bildiri özeti gönderimi, bilimsel komite değerlendirme paneli, sponsorluk sayfaları ve yönetici paneli",
         "GitHub Actions → GHCR → Azure VM CI/CD hattı, Caddy reverse proxy; PDF/Excel raporlama",
       ],

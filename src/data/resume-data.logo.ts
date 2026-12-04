@@ -64,7 +64,7 @@ export const RESUME_DATA_LOGO: ResumeData = {
         "Ulusal bir tıp kongresi için canlıda çalışan TR/EN platform: kayıt, konaklama, bildiri değerlendirme (audit log) ve ödeme. 13 Django modülü, 33 sayfalık Next.js arayüzü.",
       highlights: [
         "**2–3 kişilik odalardaki eksik tahsilatı giderdim**; oda tipi, konaklama süresi, oda arkadaşı payı ve KDV'yi tek bir teklif (quote) servisinde hesaplayarak.",
-        "**Ödeme sürecini uçtan uca izlenebilir yaptım** (bekleyen / onaylanan / reddedilen); havale/EFT dekont onayı, kayıt iptali ve iyzico'ya hazır kart ödeme katmanını REST API olarak geliştirerek.",
+        "**Ödeme sürecini uçtan uca izlenebilir yaptım** (bekleyen / onaylanan / reddedilen); havale/EFT dekont onayı, kayıt iptali ve Garanti BBVA sanal POS (3D Secure) kart ödeme katmanını REST API olarak geliştirerek.",
         "**2 production hatasını kök nedeninden çözdüm** (500 veren select_for_update/annotate sorgu çakışması, canlıda görünmeyen görseller); düzeltmeleri GitHub Actions → Azure CI/CD ile yayına alarak.",
         "**Frontend commit'lerinin %60'ını, backend'in %44'ünü üstlendim**; 30+ pull request'i Git branch/PR akışıyla dev ve production ortamlarına taşıyarak.",
       ],

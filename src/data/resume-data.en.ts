@@ -50,7 +50,7 @@ export const RESUME_DATA_EN: ResumeData = {
         "End-to-end platform managing registration, accommodation, abstract submission and payments for a national medical congress. Authored 60% of frontend and 44% of backend commits.",
       highlights: [
         "Next.js + Django REST Framework architecture with PostgreSQL, Redis/Celery and S3-compatible storage",
-        "Participant registration with room-type based dynamic pricing; iyzico payment flow and legal agreement pages",
+        "Participant registration with room-type based dynamic pricing; Garanti BBVA virtual POS (3D Secure) payment flow and legal agreement pages",
         "Abstract submission, scientific committee review panel, sponsorship pages and admin dashboard",
         "GitHub Actions → GHCR → Azure VM CI/CD pipeline behind a Caddy reverse proxy; PDF/Excel reporting",
       ],
